@@ -1,7 +1,7 @@
 import { Author } from '@/types/blog'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Logo } from '@/components/Logo'
 import { Button } from '@/components/ui/button'
-import { GithubLogo, TwitterLogo, Shield } from '@phosphor-icons/react'
+import { GithubLogo, TwitterLogo } from '@phosphor-icons/react'
 
 interface HeaderProps {
   author: Author
@@ -13,17 +13,14 @@ export function Header({ author }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-6 md:px-8 py-4 md:py-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <Avatar className="h-12 w-12 border-2 border-primary/30">
-              <AvatarFallback className="bg-primary/10 text-primary font-mono text-lg">
-                {author.name.substring(0, 2).toUpperCase()}
-              </AvatarFallback>
-            </Avatar>
+            <div className="transition-transform hover:scale-105">
+              <Logo size={48} />
+            </div>
             <div>
-              <h1 className="text-xl md:text-2xl font-bold text-foreground flex items-center gap-2">
+              <h1 className="text-xl md:text-2xl font-bold text-foreground">
                 {author.name}
-                <Shield size={20} weight="fill" className="text-primary" />
               </h1>
-              <p className="text-sm text-muted-foreground">{author.handle}</p>
+              <p className="text-sm text-muted-foreground font-mono">{author.handle}</p>
             </div>
           </div>
 

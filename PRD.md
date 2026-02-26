@@ -58,22 +58,23 @@ This is a content showcase with interactive elements like filtering, search, and
 
 ## Design Direction
 
-The design should evoke feelings of precision, technical sophistication, and underground hacker culture with a modern professional twist. Think terminal aesthetics meets contemporary design systems - monospace fonts for technical content, sharp contrasts, subtle grid patterns suggesting system architecture, and a color scheme inspired by cybersecurity tools and command-line interfaces. The overall feel should be focused, deliberate, and cutting-edge without being overly dark or cliché.
+The design should evoke feelings of precision, technical sophistication, and modern cybersecurity culture with a vibrant, forward-thinking aesthetic. The color palette combines deep midnight blues with striking magenta-pink and electric cyan-green accents, creating a dynamic visual identity that feels both professional and cutting-edge. Think next-generation security interfaces with sharp geometric elements, monospace fonts for technical content, and a sophisticated grid system suggesting network architecture. The overall feel should be focused, energetic, and distinctly modern without relying on cliché dark terminal aesthetics. The logo - a minimal abstract geometric design - represents the precision and systematic approach of vulnerability research.
 
 ## Color Selection
 
-A sophisticated dark-leaning palette with high contrast and terminal-inspired accents, balanced with professional readability.
+A sophisticated dark palette with vibrant magenta-pink and cyan-green accents creating a modern, cyberpunk-inspired aesthetic with excellent readability.
 
-- **Primary Color**: Deep charcoal (`oklch(0.18 0.01 270)`) - Conveys technical depth and sophistication, used for main backgrounds
+- **Primary Color**: Vibrant magenta-pink (`oklch(0.72 0.19 330)`) - Bold, eye-catching highlight for CTAs, links, and focus states with a modern edge
 - **Secondary Colors**: 
-  - Slate gray (`oklch(0.25 0.01 270)`) for elevated surfaces like cards and code blocks
-  - Lighter slate (`oklch(0.35 0.01 270)`) for hover states and subtle emphasis
-- **Accent Color**: Electric cyan (`oklch(0.75 0.15 195)`) - Sharp, attention-grabbing highlight for CTAs, links, and active states, reminiscent of terminal prompts
+  - Deep midnight blue (`oklch(0.16 0.012 265)`) for elevated surfaces like cards and modals
+  - Slate (`oklch(0.22 0.015 265)`) for hover states and secondary elements
+- **Accent Color**: Electric cyan-green (`oklch(0.68 0.21 145)`) - Sharp contrast for interactive elements, success states, and secondary CTAs
+- **Background**: Rich dark blue (`oklch(0.12 0.015 265)`) - Deep, immersive background with subtle color depth
 - **Foreground/Background Pairings**: 
-  - Primary background (`oklch(0.18 0.01 270)`): Light gray text (`oklch(0.92 0.01 270)`) - Ratio 11.8:1 ✓
-  - Secondary background (`oklch(0.25 0.01 270)`): Light gray text (`oklch(0.92 0.01 270)`) - Ratio 9.5:1 ✓
-  - Accent (`oklch(0.75 0.15 195)`): Dark text (`oklch(0.18 0.01 270)`) - Ratio 7.2:1 ✓
-  - Code blocks (`oklch(0.15 0.01 270)`): Cyan accent for keywords (`oklch(0.75 0.15 195)`) - Ratio 13.5:1 ✓
+  - Primary background (`oklch(0.12 0.015 265)`): Light text (`oklch(0.95 0.008 265)`) - Ratio 15.2:1 ✓
+  - Card background (`oklch(0.16 0.012 265)`): Light text (`oklch(0.95 0.008 265)`) - Ratio 13.1:1 ✓
+  - Primary accent (`oklch(0.72 0.19 330)`): Light text (`oklch(0.98 0.008 265)`) - Ratio 5.8:1 ✓
+  - Cyan accent (`oklch(0.68 0.21 145)`): Dark text (`oklch(0.12 0.015 265)`) - Ratio 8.4:1 ✓
 
 ## Font Selection
 

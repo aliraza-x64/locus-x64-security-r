@@ -58,23 +58,23 @@ This is a content showcase with interactive elements like filtering, search, and
 
 ## Design Direction
 
-The design should evoke feelings of precision, technical sophistication, and modern cybersecurity culture with a vibrant, forward-thinking aesthetic. The color palette combines deep midnight blues with striking magenta-pink and electric cyan-green accents, creating a dynamic visual identity that feels both professional and cutting-edge. Think next-generation security interfaces with sharp geometric elements, monospace fonts for technical content, and a sophisticated grid system suggesting network architecture. The overall feel should be focused, energetic, and distinctly modern without relying on cliché dark terminal aesthetics. The logo - a minimal abstract geometric design - represents the precision and systematic approach of vulnerability research.
+The design should evoke feelings of precision, technical sophistication, and classic hacker/terminal culture with a modern twist. The color palette combines deep blacks with matrix-style green and amber accents, creating a professional yet distinctly technical visual identity. Think classic terminal interfaces elevated with contemporary design principles - monospace fonts throughout, grid patterns suggesting network architecture, and sharp geometric elements. The overall feel should be focused, methodical, and authentically technical without being dated. The logo - a minimal geometric design with square/diamond shapes - represents the systematic and structured approach of vulnerability research.
 
 ## Color Selection
 
-A sophisticated dark palette with vibrant magenta-pink and cyan-green accents creating a modern, cyberpunk-inspired aesthetic with excellent readability.
+A sophisticated dark terminal-inspired palette with matrix green and amber accents creating a classic yet modern hacker aesthetic with excellent readability.
 
-- **Primary Color**: Vibrant magenta-pink (`oklch(0.72 0.19 330)`) - Bold, eye-catching highlight for CTAs, links, and focus states with a modern edge
+- **Primary Color**: Matrix green (`oklch(0.65 0.19 145)`) - Classic terminal green for links, highlights, and interactive states conveying technical authenticity
 - **Secondary Colors**: 
-  - Deep midnight blue (`oklch(0.16 0.012 265)`) for elevated surfaces like cards and modals
-  - Slate (`oklch(0.22 0.015 265)`) for hover states and secondary elements
-- **Accent Color**: Electric cyan-green (`oklch(0.68 0.21 145)`) - Sharp contrast for interactive elements, success states, and secondary CTAs
-- **Background**: Rich dark blue (`oklch(0.12 0.015 265)`) - Deep, immersive background with subtle color depth
+  - Deep black (`oklch(0.08 0.012 240)`) for elevated surfaces like cards and modals
+  - Dark slate (`oklch(0.12 0.015 240)`) for hover states and secondary elements
+- **Accent Color**: Amber (`oklch(0.75 0.15 35)`) - Warm contrast for warnings, highlights, and secondary CTAs
+- **Background**: Near-black (`oklch(0.04 0.01 240)`) - Deep, immersive background with subtle grid overlay
 - **Foreground/Background Pairings**: 
-  - Primary background (`oklch(0.12 0.015 265)`): Light text (`oklch(0.95 0.008 265)`) - Ratio 15.2:1 ✓
-  - Card background (`oklch(0.16 0.012 265)`): Light text (`oklch(0.95 0.008 265)`) - Ratio 13.1:1 ✓
-  - Primary accent (`oklch(0.72 0.19 330)`): Light text (`oklch(0.98 0.008 265)`) - Ratio 5.8:1 ✓
-  - Cyan accent (`oklch(0.68 0.21 145)`): Dark text (`oklch(0.12 0.015 265)`) - Ratio 8.4:1 ✓
+  - Primary background (`oklch(0.04 0.01 240)`): Light text (`oklch(0.92 0.005 240)`) - Ratio 18.2:1 ✓
+  - Card background (`oklch(0.08 0.012 240)`): Light text (`oklch(0.92 0.005 240)`) - Ratio 16.1:1 ✓
+  - Primary accent (`oklch(0.65 0.19 145)`): Dark text (`oklch(0.04 0.01 240)`) - Ratio 9.2:1 ✓
+  - Amber accent (`oklch(0.75 0.15 35)`): Dark text (`oklch(0.04 0.01 240)`) - Ratio 11.4:1 ✓
 
 ## Font Selection
 
@@ -92,7 +92,7 @@ Typography should balance technical precision with readability, using monospace 
 
 ## Animations
 
-Animations should feel precise and technical, using sharp easing functions that suggest calculated motion rather than organic flow. Quick, snappy transitions (150-250ms) for interactive elements like buttons and filters. Subtle hover effects that reveal additional information or highlight interactive areas. When transitioning between list and detail views, use a fast fade combined with slight vertical movement to maintain spatial context. Avoid bouncy or elastic effects - prefer cubic-bezier curves that accelerate quickly and decelerate with precision.
+Animations should feel precise and calculated, using sharp linear transitions that suggest systematic execution rather than organic flow. Quick, snappy transitions (150-200ms) for interactive elements like buttons and filters with minimal easing. Subtle hover effects that reveal information or highlight boundaries. When transitioning between views, use fast fades (200-300ms) to maintain technical efficiency. Code blocks should have a subtle glow effect on hover. Avoid bouncy or elastic effects - prefer linear or cubic-bezier curves that feel mechanical and deliberate, reinforcing the technical nature of security research.
 
 ## Component Selection
 

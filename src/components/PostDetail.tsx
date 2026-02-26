@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { ArrowLeft, Clock, CalendarBlank } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
+import { CodeBlock } from '@/components/CodeBlock'
 
 interface PostDetailProps {
   post: BlogPost
@@ -32,12 +33,13 @@ export function PostDetail({ post, onBack }: PostDetailProps) {
       }
       
       if (section.startsWith('```')) {
-        const code = section.replace(/```\w*\n?/, '').replace(/```$/, '')
-        return (
-          <div key={index} className="code-block my-7">
-            <pre><code>{code}</code></pre>
-          </div>
-        )
+        const match = section.match(/```(\w*)\n?([\s\S]*?)```/)
+        if (match) {
+          const language = match[1] || 'plaintext'
+          const code = match[2].trim()
+          return <CodeBlock key={index} code={code} language={language} />
+        }
+        return null
       }
       
       if (section.match(/^\d+\./)) {

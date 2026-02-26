@@ -4,7 +4,6 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { ArrowLeft, Clock, CalendarBlank } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
-import { ScrollArea } from '@/components/ui/scroll-area'
 
 interface PostDetailProps {
   post: BlogPost
@@ -18,7 +17,7 @@ export function PostDetail({ post, onBack }: PostDetailProps) {
     return sections.map((section, index) => {
       if (section.startsWith('## ')) {
         return (
-          <h2 key={index} className="text-2xl md:text-3xl font-semibold text-foreground mt-8 mb-4">
+          <h2 key={index} className="text-2xl md:text-3xl font-semibold text-foreground mt-10 mb-5 bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text">
             {section.replace('## ', '')}
           </h2>
         )
@@ -26,7 +25,7 @@ export function PostDetail({ post, onBack }: PostDetailProps) {
       
       if (section.startsWith('### ')) {
         return (
-          <h3 key={index} className="text-xl md:text-2xl font-medium text-foreground mt-6 mb-3">
+          <h3 key={index} className="text-xl md:text-2xl font-medium text-foreground mt-8 mb-4">
             {section.replace('### ', '')}
           </h3>
         )
@@ -35,7 +34,7 @@ export function PostDetail({ post, onBack }: PostDetailProps) {
       if (section.startsWith('```')) {
         const code = section.replace(/```\w*\n?/, '').replace(/```$/, '')
         return (
-          <div key={index} className="code-block my-6">
+          <div key={index} className="code-block my-7">
             <pre><code>{code}</code></pre>
           </div>
         )
@@ -44,9 +43,9 @@ export function PostDetail({ post, onBack }: PostDetailProps) {
       if (section.match(/^\d+\./)) {
         const items = section.split('\n').filter(line => line.trim())
         return (
-          <ol key={index} className="list-decimal list-inside space-y-2 my-4 text-foreground">
+          <ol key={index} className="list-decimal list-inside space-y-3 my-5 text-foreground/90 leading-relaxed">
             {items.map((item, i) => (
-              <li key={i}>{item.replace(/^\d+\.\s*/, '')}</li>
+              <li key={i} className="pl-2">{item.replace(/^\d+\.\s*/, '')}</li>
             ))}
           </ol>
         )
@@ -55,9 +54,12 @@ export function PostDetail({ post, onBack }: PostDetailProps) {
       if (section.startsWith('- ')) {
         const items = section.split('\n').filter(line => line.trim())
         return (
-          <ul key={index} className="list-disc list-inside space-y-2 my-4 text-foreground">
+          <ul key={index} className="space-y-3 my-5 text-foreground/90 leading-relaxed">
             {items.map((item, i) => (
-              <li key={i}>{item.replace(/^-\s*/, '')}</li>
+              <li key={i} className="flex items-start gap-3 pl-2">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary mt-2.5 flex-shrink-0" />
+                <span>{item.replace(/^-\s*/, '')}</span>
+              </li>
             ))}
           </ul>
         )
@@ -66,10 +68,10 @@ export function PostDetail({ post, onBack }: PostDetailProps) {
       if (section.includes('`') && !section.startsWith('```')) {
         const parts = section.split(/(`[^`]+`)/)
         return (
-          <p key={index} className="text-foreground mb-4 leading-relaxed">
+          <p key={index} className="text-foreground/90 mb-5 leading-relaxed text-base">
             {parts.map((part, i) => 
               part.startsWith('`') && part.endsWith('`') ? (
-                <code key={i} className="bg-secondary/50 px-2 py-0.5 rounded text-primary font-mono text-sm">
+                <code key={i} className="bg-secondary/70 px-2.5 py-1 rounded-md text-primary font-mono text-sm border border-border/50">
                   {part.slice(1, -1)}
                 </code>
               ) : (
@@ -83,7 +85,7 @@ export function PostDetail({ post, onBack }: PostDetailProps) {
       if (section.startsWith('**') || section.includes('**')) {
         const parts = section.split(/(\*\*[^*]+\*\*)/)
         return (
-          <p key={index} className="text-foreground mb-4 leading-relaxed">
+          <p key={index} className="text-foreground/90 mb-5 leading-relaxed text-base">
             {parts.map((part, i) => 
               part.startsWith('**') && part.endsWith('**') ? (
                 <strong key={i} className="font-semibold text-primary">
@@ -99,7 +101,7 @@ export function PostDetail({ post, onBack }: PostDetailProps) {
       
       if (section.trim()) {
         return (
-          <p key={index} className="text-foreground mb-4 leading-relaxed">
+          <p key={index} className="text-foreground/90 mb-5 leading-relaxed text-base">
             {section}
           </p>
         )
@@ -113,58 +115,68 @@ export function PostDetail({ post, onBack }: PostDetailProps) {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.4 }}
       className="min-h-screen"
     >
-      <div className="max-w-4xl mx-auto px-6 md:px-8 py-8 md:py-12">
+      <div className="max-w-4xl mx-auto px-6 md:px-8 py-10 md:py-16">
         <Button
           variant="ghost"
           onClick={onBack}
-          className="mb-8 text-muted-foreground hover:text-primary transition-colors"
+          className="mb-10 text-muted-foreground hover:text-primary transition-all duration-200 hover:translate-x-[-4px] group"
         >
-          <ArrowLeft size={20} className="mr-2" />
+          <ArrowLeft size={20} className="mr-2 group-hover:animate-pulse" />
           Back to posts
         </Button>
 
         <article className="prose">
-          <div className="mb-8">
-            <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
+          <motion.div 
+            className="mb-12"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.4 }}
+          >
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground mb-8 leading-tight tracking-tight bg-gradient-to-br from-foreground via-primary to-accent bg-clip-text">
               {post.title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-6">
-              <div className="flex items-center gap-2">
-                <CalendarBlank size={18} weight="regular" />
+            <div className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground mb-7 font-mono">
+              <div className="flex items-center gap-2.5">
+                <CalendarBlank size={18} weight="regular" className="text-primary/70" />
                 <span>{new Date(post.date).toLocaleDateString('en-US', { 
                   month: 'long', 
                   day: 'numeric', 
                   year: 'numeric' 
                 })}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Clock size={18} weight="regular" />
+              <div className="flex items-center gap-2.5">
+                <Clock size={18} weight="regular" className="text-accent/70" />
                 <span>{post.readingTime} minute read</span>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2 mb-8">
+            <div className="flex flex-wrap gap-2.5 mb-10">
               {post.tags.map((tag) => (
                 <Badge
                   key={tag}
                   variant="secondary"
-                  className="text-xs uppercase tracking-wider bg-secondary/50 text-primary"
+                  className="text-xs uppercase tracking-wider bg-secondary/60 text-primary border border-border/50 font-medium px-3 py-1.5"
                 >
                   {tag}
                 </Badge>
               ))}
             </div>
 
-            <Separator className="bg-border" />
-          </div>
+            <Separator className="bg-gradient-to-r from-transparent via-border to-transparent" />
+          </motion.div>
 
-          <div className="prose-content">
+          <motion.div 
+            className="prose-content"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+          >
             {renderContent(post.content)}
-          </div>
+          </motion.div>
         </article>
       </div>
     </motion.div>

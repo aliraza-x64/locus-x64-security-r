@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { BlogPost } from '@/types/blog'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -12,6 +13,9 @@ interface PostDetailProps {
 }
 
 export function PostDetail({ post, onBack }: PostDetailProps) {
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [post.id])
   const renderContent = (content: string) => {
     const sections = content.split('\n\n')
     

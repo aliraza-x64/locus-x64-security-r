@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { BlogPost } from '@/types/blog'
 import { PostCard } from './PostCard'
 import { Input } from '@/components/ui/input'
@@ -12,6 +12,9 @@ interface BlogListingProps {
 }
 
 export function BlogListing({ posts, onPostClick }: BlogListingProps) {
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedTags, setSelectedTags] = useState<string[]>([])
 

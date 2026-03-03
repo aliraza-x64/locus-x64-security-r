@@ -1,0 +1,47 @@
+[
+  {
+    "id": "1",
+    "slug": "modern-browser-exploitation-techniques",
+    "title": "Modern Browser Exploitation Techniques in 2024",
+    "excerpt": "Deep dive into contemporary browser exploitation methods, including JIT compiler vulnerabilities and sandbox escapes.",
+    "date": "2024-01-15",
+    "readingTime": 12,
+    "tags": ["browser security", "exploits", "vulnerabilities"]
+  },
+  {
+    "id": "2",
+    "slug": "cve-analysis-linux-kernel-escalation",
+    "title": "CVE-2023-XXXXX: Linux Kernel Privilege Escalation Analysis",
+    "excerpt": "Detailed analysis of a critical Linux kernel vulnerability allowing local privilege escalation through eBPF subsystem.",
+    "date": "2024-01-08",
+    "readingTime": 15,
+    "tags": ["linux", "kernel", "privilege escalation", "CVE"]
+  },
+  {
+    "id": "3",
+    "slug": "reverse-engineering-malware-unpacking",
+    "title": "Advanced Malware Unpacking and Analysis Techniques",
+    "excerpt": "Comprehensive guide to unpacking modern malware using dynamic analysis, memory dumping, and automated tools.",
+    "date": "2024-01-02",
+    "readingTime": 10,
+    "tags": ["malware", "reverse engineering", "tools"]
+  },
+  {
+    "id": "4",
+    "slug": "zero-day-research-methodology",
+    "title": "Zero-Day Vulnerability Research Methodology",
+    "excerpt": "Systematic approach to discovering zero-day vulnerabilities through fuzzing, code auditing, and attack surface analysis.",
+    "date": "2023-12-20",
+    "readingTime": 18,
+    "tags": ["zero-day", "fuzzing", "research"]
+  },
+  {
+    "id": "5",
+    "slug": "web-application-security-testing",
+    "title": "Modern Web Application Security Testing Framework",
+    "excerpt": "Comprehensive methodology for discovering and exploiting web vulnerabilities including SSRF, XXE, and prototype pollution.",
+    "date": "2023-12-12",
+    "readingTime": 14,
+    "tags": ["web security", "penetration testing", "OWASP"]
+  }
+]

@@ -2,45 +2,89 @@
 
 ## Where to Add New Blog Posts
 
-Blog posts are stored in `/src/lib/blogData.ts` as JavaScript/TypeScript objects within the `blogPosts` array.
+Blog posts are stored as individual markdown files in the `/public/posts/` directory. Each post is a separate `.md` file with frontmatter metadata.
 
-## Format Structure
+## File Structure
 
-Each blog post follows this structure:
+```
+/public/posts/
+├── index.json                           # Auto-generated index of all posts
+├── my-first-post.md                     # Individual blog post
+├── another-security-research.md         # Another blog post
+└── web-security-techniques.md           # More posts...
+```
 
-```typescript
-{
-  id: 'unique_number',
-  slug: 'url-friendly-slug',
-  title: 'Your Blog Post Title',
-  excerpt: 'Brief description shown on the blog listing page (1-2 sentences)',
-  date: 'YYYY-MM-DD',
-  readingTime: 10,  // estimated minutes to read
-  tags: ['tag1', 'tag2', 'tag3'],
-  content: `
-## Section Heading
+## Creating a New Blog Post
 
-Your content goes here...
+### Step 1: Create the markdown file
 
-### Subsection
+Create a new `.md` file in `/public/posts/` with a URL-friendly filename (lowercase, hyphens instead of spaces).
 
-More content...
+Example: `/public/posts/buffer-overflow-exploitation.md`
 
-\`\`\`language
-// Code block with syntax highlighting
-function example() {
-  return "code here";
+### Step 2: Add frontmatter and content
+
+```markdown
+---
+id: "6"
+slug: "buffer-overflow-exploitation"
+title: "Buffer Overflow Exploitation Techniques"
+excerpt: "Comprehensive guide to exploiting buffer overflows in modern applications."
+date: "2024-01-25"
+readingTime: 15
+tags: ["exploits", "memory corruption", "binary exploitation"]
+---
+
+## Introduction
+
+Your content starts here after the frontmatter section...
+
+## Technical Details
+
+Add your sections, code blocks, and content...
+
+\`\`\`c
+// Example code
+void vulnerable_function(char *input) {
+    char buffer[256];
+    strcpy(buffer, input);
 }
 \`\`\`
 
-- Bullet point 1
-- Bullet point 2
+## Conclusion
 
-1. Numbered item 1
-2. Numbered item 2
-  `.trim()
-}
+Wrap up your research...
 ```
+
+### Step 3: Update the index
+
+Add an entry to `/public/posts/index.json`:
+
+```json
+[
+  {
+    "id": "6",
+    "slug": "buffer-overflow-exploitation",
+    "title": "Buffer Overflow Exploitation Techniques",
+    "excerpt": "Comprehensive guide to exploiting buffer overflows in modern applications.",
+    "date": "2024-01-25",
+    "readingTime": 15,
+    "tags": ["exploits", "memory corruption", "binary exploitation"]
+  }
+]
+```
+
+## Frontmatter Fields
+
+All fields are required:
+
+- **id**: Unique identifier (string)
+- **slug**: URL-friendly identifier matching the filename
+- **title**: Full post title
+- **excerpt**: Brief description (1-2 sentences) shown on listing page
+- **date**: Publication date in YYYY-MM-DD format
+- **readingTime**: Estimated minutes to read (number)
+- **tags**: Array of relevant tags (lowercase, use spaces or hyphens)
 
 ## Markdown Features Supported
 
@@ -105,59 +149,80 @@ Ordered:
 *Italic text*
 ```
 
-## Example: Adding a New Blog Post
+## Complete Example
 
-Open `/src/lib/blogData.ts` and add a new object to the `blogPosts` array:
+Create `/public/posts/container-escape-techniques.md`:
 
-```typescript
-export const blogPosts: BlogPost[] = [
-  // ... existing posts ...
-  {
-    id: '6',
-    slug: 'my-new-security-research',
-    title: 'My New Security Research Topic',
-    excerpt: 'A brief description of what this post covers for the listing page.',
-    date: '2024-01-20',
-    readingTime: 8,
-    tags: ['security', 'research', 'vulnerabilities'],
-    content: `
+```markdown
+---
+id: "6"
+slug: "container-escape-techniques"
+title: "Container Escape Techniques in Kubernetes"
+excerpt: "Exploring methods to escape container isolation and achieve host access in containerized environments."
+date: "2024-01-25"
+readingTime: 12
+tags: ["kubernetes", "containers", "privilege escalation"]
+---
+
 ## Introduction
 
-Start with an introduction to your topic.
+Container technologies like Docker and Kubernetes provide isolation, but misconfigurations and vulnerabilities can lead to container escapes. This research explores common escape techniques.
 
-## Technical Details
+## Privileged Containers
 
-Explain the technical aspects:
+Running containers with elevated privileges:
 
-\`\`\`c
-// Example code
-void vulnerable_function(char *input) {
-    char buffer[256];
-    strcpy(buffer, input);  // Buffer overflow
-}
+\`\`\`bash
+# Check if container is privileged
+cat /proc/self/status | grep CapEff
 \`\`\`
 
-## Analysis
+## Volume Mounts
 
-Provide your analysis and findings.
+Exploiting dangerous volume mounts:
+
+\`\`\`yaml
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: escape
+    volumeMounts:
+    - mountPath: /host
+      name: host-root
+  volumes:
+  - name: host-root
+    hostPath:
+      path: /
+\`\`\`
 
 ## Conclusion
 
-Wrap up with key takeaways.
-    `.trim()
-  }
-]
+Container security requires defense-in-depth: least privilege, network policies, and security contexts.
+```
+
+Then add to `/public/posts/index.json`:
+
+```json
+{
+  "id": "6",
+  "slug": "container-escape-techniques",
+  "title": "Container Escape Techniques in Kubernetes",
+  "excerpt": "Exploring methods to escape container isolation and achieve host access in containerized environments.",
+  "date": "2024-01-25",
+  "readingTime": 12,
+  "tags": ["kubernetes", "containers", "privilege escalation"]
+}
 ```
 
 ## Important Notes
 
-1. **Escape backticks in code**: Use `\`\`\`` for triple backticks inside the template literal
-2. **Keep slug unique**: The slug is used in the URL
-3. **Use .trim()**: Always end the content string with `.trim()` to remove extra whitespace
-4. **Increment ID**: Each post should have a unique ID
-5. **Date format**: Use YYYY-MM-DD format
-6. **Tags**: Use lowercase, hyphenated tags for consistency
-7. **Syntax highlighting**: Supported languages include: javascript, typescript, python, c, cpp, bash, java, go, rust, html, css, json, xml, sql, and many more
+1. **Consistent slugs**: The `slug` field must match the filename (without `.md`)
+2. **Unique IDs**: Each post needs a unique ID
+3. **Date format**: Always use YYYY-MM-DD
+4. **Tags**: Use lowercase with spaces or hyphens
+5. **Escaping**: No need to escape backticks in markdown files
+6. **Index sync**: Always update `index.json` when adding a new post
 
 ## Supported Code Languages for Syntax Highlighting
 
@@ -184,3 +249,12 @@ Just use the language name after the opening triple backticks:
 print("Hello World")
 ```
 ````
+
+## Benefits of Individual Markdown Files
+
+✅ **Easier to manage**: Each post is independent
+✅ **Version control friendly**: Git diffs work better
+✅ **Standard format**: Markdown with frontmatter is widely used
+✅ **Scalable**: Add hundreds of posts without bloating the codebase
+✅ **Portable**: Easy to migrate or backup posts
+✅ **Editor friendly**: Use any markdown editor

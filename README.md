@@ -14,19 +14,43 @@ A modern blog website for security researcher **@locus-x64**, specializing in vu
 
 ## 📝 Adding New Blog Posts
 
-Blog posts are stored as TypeScript objects in `/src/lib/blogData.ts`. To add a new post:
+Blog posts are now stored as **individual markdown files** in `/public/posts/`. This makes the blog more maintainable and scalable.
 
-1. Use `BLOG_POST_TEMPLATE.md` as a reference for the structure
-2. Add a new blog post object to the `blogPosts` array in `/src/lib/blogData.ts`
-3. Follow the existing format with these fields:
-   - `id`: Unique identifier
-   - `title`: Post title
-   - `excerpt`: Short summary
-   - `content`: Full post content (supports Markdown)
-   - `date`: Publication date (YYYY-MM-DD)
-   - `readTime`: Estimated reading time
-   - `tags`: Array of relevant tags
-   - `author`: Author information
+### Quick Start:
+
+1. Create a new `.md` file in `/public/posts/` (e.g., `my-new-post.md`)
+2. Add frontmatter with post metadata
+3. Write your content in markdown
+4. Update `/public/posts/index.json` with the post metadata
+
+### Detailed Guide:
+
+See **[BLOG_POST_TEMPLATE.md](./BLOG_POST_TEMPLATE.md)** for complete instructions and examples.
+
+See **[BLOG_SYSTEM.md](./BLOG_SYSTEM.md)** for an overview of how the content management system works.
+
+### Example Post Structure:
+
+```markdown
+---
+id: "6"
+slug: "my-new-post"
+title: "My New Security Research"
+excerpt: "Brief description of the post"
+date: "2024-01-25"
+readingTime: 10
+tags: ["security", "research"]
+---
+
+## Introduction
+
+Your content here...
+
+\`\`\`c
+// Code with syntax highlighting
+void example() { }
+\`\`\`
+```
 
 ## 🌐 Deploying to GitHub Pages
 

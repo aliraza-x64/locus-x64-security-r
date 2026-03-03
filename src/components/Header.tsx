@@ -1,7 +1,7 @@
 import { Author } from '@/types/blog'
 import { Button } from '@/components/ui/button'
 import { GithubLogo, TwitterLogo } from '@phosphor-icons/react'
-import avatarImg from '@/assets/images/avatar.jpg'
+import { Logo } from '@/components/Logo'
 
 interface HeaderProps {
   author: Author
@@ -22,11 +22,9 @@ export function Header({ author, onLogoClick }: HeaderProps) {
           >
             <div className="relative transition-all duration-200 group-hover:scale-105">
               <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-full blur-md opacity-0 group-hover:opacity-50 transition-opacity duration-300" />
-              <img 
-                src={avatarImg} 
-                alt={author.name}
-                className="relative w-10 h-10 rounded-full border-2 border-primary/50 object-cover"
-              />
+              <div className="relative w-10 h-10 rounded-full border-2 border-primary/50 bg-card/50 backdrop-blur flex items-center justify-center">
+                <Logo size={24} />
+              </div>
             </div>
             <div className="flex flex-col">
               <h1 className="text-base md:text-lg font-bold text-foreground tracking-tight font-mono group-hover:text-primary transition-colors">

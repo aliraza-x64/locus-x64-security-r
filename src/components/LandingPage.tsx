@@ -1,7 +1,7 @@
 import { Author } from '@/types/blog'
 import { Button } from '@/components/ui/button'
 import { GithubLogo, TwitterLogo, ArrowRight, Code, ShieldCheck, Bug } from '@phosphor-icons/react'
-import avatarImg from '@/assets/images/avatar.jpg'
+import { Logo } from '@/components/Logo'
 
 interface LandingPageProps {
   author: Author
@@ -20,11 +20,9 @@ export function LandingPage({ author, onEnterBlog }: LandingPageProps) {
         <div className="flex justify-center mb-8">
           <div className="relative group">
             <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-full blur-xl opacity-40 group-hover:opacity-70 transition-opacity duration-300" />
-            <img 
-              src={avatarImg} 
-              alt={author.name}
-              className="relative w-32 h-32 rounded-full border-2 border-primary/50 object-cover shadow-2xl"
-            />
+            <div className="relative w-32 h-32 rounded-full border-2 border-primary/50 bg-card/50 backdrop-blur shadow-2xl flex items-center justify-center">
+              <Logo size={80} />
+            </div>
           </div>
         </div>
 

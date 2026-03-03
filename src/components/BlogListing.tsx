@@ -3,7 +3,8 @@ import { BlogPost } from '@/types/blog'
 import { PostCard } from './PostCard'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
-import { MagnifyingGlass, X } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import { MagnifyingGlass, X, Tag, CaretDown, CaretUp } from '@phosphor-icons/react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 interface BlogListingProps {
@@ -17,6 +18,7 @@ export function BlogListing({ posts, onPostClick }: BlogListingProps) {
   }, [])
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedTags, setSelectedTags] = useState<string[]>([])
+  const [showTags, setShowTags] = useState(false)
 
   const allTags = useMemo(() => {
     const tags = new Set<string>()
@@ -90,10 +92,21 @@ export function BlogListing({ posts, onPostClick }: BlogListingProps) {
 
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
-              <span className="inline-block w-8 h-px bg-gradient-to-r from-primary to-transparent" />
-              Filter by Tags
-            </h3>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowTags(!showTags)}
+              className="text-xs font-semibold text-muted-foreground hover:text-primary uppercase tracking-widest flex items-center gap-2.5 px-3 h-9 transition-all duration-200 hover:bg-primary/5"
+            >
+              <Tag size={16} className="text-primary" weight="bold" />
+              <span>Filter by Tags</span>
+              {showTags ? <CaretUp size={14} /> : <CaretDown size={14} />}
+              {selectedTags.length > 0 && (
+                <Badge variant="default" className="ml-1 h-5 w-5 p-0 flex items-center justify-center text-[10px] rounded-full bg-primary">
+                  {selectedTags.length}
+                </Badge>
+              )}
+            </Button>
             {(selectedTags.length > 0 || searchQuery) && (
               <button
                 onClick={clearFilters}
@@ -103,24 +116,36 @@ export function BlogListing({ posts, onPostClick }: BlogListingProps) {
               </button>
             )}
           </div>
-          <div className="flex flex-wrap gap-2.5">
-            {allTags.map(tag => (
-              <Badge
-                key={tag}
-                variant={selectedTags.includes(tag) ? 'default' : 'secondary'}
-                className={`
-                  cursor-pointer text-xs font-medium uppercase tracking-wider transition-all duration-200 px-4 py-2
-                  ${selectedTags.includes(tag) 
-                    ? 'bg-gradient-to-r from-primary to-primary/90 text-primary-foreground shadow-lg tag-glow border-primary/50' 
-                    : 'bg-secondary/70 hover:bg-accent hover:text-accent-foreground hover:accent-glow border-border/50 backdrop-blur-sm'
-                  }
-                `}
-                onClick={() => toggleTag(tag)}
+          <AnimatePresence>
+            {showTags && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+                className="overflow-hidden"
               >
-                {tag}
-              </Badge>
-            ))}
-          </div>
+                <div className="flex flex-wrap gap-2.5 pb-1">
+                  {allTags.map(tag => (
+                    <Badge
+                      key={tag}
+                      variant={selectedTags.includes(tag) ? 'default' : 'secondary'}
+                      className={`
+                        cursor-pointer text-xs font-medium uppercase tracking-wider transition-all duration-200 px-4 py-2
+                        ${selectedTags.includes(tag) 
+                          ? 'bg-gradient-to-r from-primary to-primary/90 text-primary-foreground shadow-lg tag-glow border-primary/50' 
+                          : 'bg-secondary/70 hover:bg-accent hover:text-accent-foreground hover:accent-glow border-border/50 backdrop-blur-sm'
+                        }
+                      `}
+                      onClick={() => toggleTag(tag)}
+                    >
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {filteredPosts.length > 0 && (

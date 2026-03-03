@@ -1,6 +1,6 @@
 import { Author } from '@/types/blog'
 import { Button } from '@/components/ui/button'
-import { GithubLogo, TwitterLogo, ArrowRight, Code, ShieldCheck, Bug } from '@phosphor-icons/react'
+import { GithubLogo, TwitterLogo, LinkedinLogo, ArrowRight, Code, ShieldCheck, Bug } from '@phosphor-icons/react'
 import { Logo } from '@/components/Logo'
 
 interface LandingPageProps {
@@ -82,6 +82,14 @@ export function LandingPage({ author, onEnterBlog }: LandingPageProps) {
               onClick={() => window.open(author.twitter, '_blank')}
             >
               <TwitterLogo size={20} weight="regular" className="group-hover:scale-110 transition-transform" />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              className="text-muted-foreground hover:text-primary hover:border-primary transition-all duration-200 group"
+              onClick={() => window.open(author.linkedin, '_blank')}
+            >
+              <LinkedinLogo size={20} weight="regular" className="group-hover:scale-110 transition-transform" />
             </Button>
           </div>
         </div>

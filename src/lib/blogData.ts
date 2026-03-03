@@ -7,6 +7,7 @@ export const author: Author = {
   avatar: '',
   github: 'https://github.com/locus-x64',
   twitter: 'https://twitter.com/locus_x64',
+  linkedin: 'https://linkedin.com/in/locus-x64',
 }
 
 export const blogPosts: BlogPost[] = [

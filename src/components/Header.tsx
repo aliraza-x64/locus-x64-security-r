@@ -1,6 +1,6 @@
 import { Author } from '@/types/blog'
 import { Button } from '@/components/ui/button'
-import { GithubLogo, TwitterLogo } from '@phosphor-icons/react'
+import { GithubLogo, TwitterLogo, LinkedinLogo } from '@phosphor-icons/react'
 import { Logo } from '@/components/Logo'
 
 interface HeaderProps {
@@ -50,6 +50,14 @@ export function Header({ author, onLogoClick }: HeaderProps) {
               onClick={() => window.open(author.twitter, '_blank')}
             >
               <TwitterLogo size={20} weight="regular" className="group-hover:scale-110 transition-transform" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="relative text-muted-foreground hover:text-primary transition-all duration-200 hover:bg-primary/10 group"
+              onClick={() => window.open(author.linkedin, '_blank')}
+            >
+              <LinkedinLogo size={20} weight="regular" className="group-hover:scale-110 transition-transform" />
             </Button>
           </div>
         </div>

@@ -16,5 +16,5 @@ export interface Author {
   avatar: string
   github: string
   twitter: string
-  linkedin?: string
+  linkedin: string
 }

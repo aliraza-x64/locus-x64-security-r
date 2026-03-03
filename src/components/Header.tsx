@@ -1,13 +1,14 @@
 import { Author } from '@/types/blog'
-import { Logo } from '@/components/Logo'
 import { Button } from '@/components/ui/button'
 import { GithubLogo, TwitterLogo } from '@phosphor-icons/react'
+import avatarImg from '@/assets/images/avatar.jpg'
 
 interface HeaderProps {
   author: Author
+  onLogoClick?: () => void
 }
 
-export function Header({ author }: HeaderProps) {
+export function Header({ author, onLogoClick }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/90 backdrop-blur-md">
       <div className="absolute inset-0 bg-gradient-to-r from-primary/3 via-transparent to-accent/3 pointer-events-none" />
@@ -15,12 +16,20 @@ export function Header({ author }: HeaderProps) {
       
       <div className="relative max-w-7xl mx-auto px-6 md:px-8 py-4 md:py-5">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3 md:gap-4">
-            <div className="transition-all duration-200 hover:scale-105">
-              <Logo size={40} />
+          <div 
+            className="flex items-center gap-3 md:gap-4 cursor-pointer group"
+            onClick={onLogoClick}
+          >
+            <div className="relative transition-all duration-200 group-hover:scale-105">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-full blur-md opacity-0 group-hover:opacity-50 transition-opacity duration-300" />
+              <img 
+                src={avatarImg} 
+                alt={author.name}
+                className="relative w-10 h-10 rounded-full border-2 border-primary/50 object-cover"
+              />
             </div>
             <div className="flex flex-col">
-              <h1 className="text-base md:text-lg font-bold text-foreground tracking-tight font-mono">
+              <h1 className="text-base md:text-lg font-bold text-foreground tracking-tight font-mono group-hover:text-primary transition-colors">
                 {author.name}
               </h1>
               <p className="text-xs text-muted-foreground font-mono">{author.handle}</p>

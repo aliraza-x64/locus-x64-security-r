@@ -13,7 +13,7 @@ interface BlogListingProps {
 
 export function BlogListing({ posts, onPostClick }: BlogListingProps) {
   useEffect(() => {
-    window.scrollTo(0, 0)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedTags, setSelectedTags] = useState<string[]>([])

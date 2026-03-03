@@ -14,7 +14,7 @@ interface PostDetailProps {
 
 export function PostDetail({ post, onBack }: PostDetailProps) {
   useEffect(() => {
-    window.scrollTo(0, 0)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [post.id])
   const renderContent = (content: string) => {
     const sections = content.split('\n\n')

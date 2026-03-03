@@ -12,7 +12,7 @@ interface PostMetadata {
 
 export async function loadPostsIndex(): Promise<PostMetadata[]> {
   try {
-    const response = await fetch('/posts/index.json')
+    const response = await fetch(`${import.meta.env.BASE_URL}posts/index.json`)
     if (!response.ok) {
       throw new Error('Failed to load posts index')
     }
@@ -25,7 +25,7 @@ export async function loadPostsIndex(): Promise<PostMetadata[]> {
 
 export async function loadPost(slug: string): Promise<BlogPost | null> {
   try {
-    const response = await fetch(`/posts/${slug}.md`)
+    const response = await fetch(`${import.meta.env.BASE_URL}posts/${slug}.md`)
     if (!response.ok) {
       throw new Error(`Failed to load post: ${slug}`)
     }
